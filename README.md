@@ -8,7 +8,7 @@
 
 ## English
 
-Compact card for monitoring the host Home Assistant runs on, preconfigured for a **Raspberry Pi 5** with the **System Monitor** integration.
+Compact card for monitoring the host Home Assistant runs on. It is preconfigured for a Raspberry Pi 5 with the System Monitor integration.
 
 <img src="https://raw.githubusercontent.com/BeGiBue/home-assistant-system-monitor-card/main/screenshots/system-monitor-normal-350-light.png?v=2" width="350" alt="System Monitor Card in normal operation">
 
@@ -16,25 +16,25 @@ Compact card for monitoring the host Home Assistant runs on, preconfigured for a
 
 - Tiles for CPU usage, CPU temperature and power supply status
 - Memory and storage bars with percentage, used and free
-- Warning colors by threshold; CPU temperature thresholds adjustable in the editor (default orange from 75 °C, red from 80 °C, for a Raspberry Pi 5 without cooling)
+- Warning colors by threshold. The CPU temperature thresholds are adjustable in the editor. Defaults for a Raspberry Pi 5 without cooling: orange from 75 °C and red from 80 °C
 - Last boot in your Home Assistant format
 - Tapping a value opens the entity's details
-- Follows your theme; visual editor with native entity pickers
+- Follows your theme. Visual editor with native entity pickers
 
-The card is shown in German when Home Assistant is set to German, and in English otherwise.
+The card uses German when Home Assistant is set to German and English otherwise.
 
 ### Requirements
 
-- **System Monitor** integration (processor, memory, disk, last boot).
-- Optional: **Raspberry Pi Power Supply Checker** integration for the power supply status (`binary_sensor.rpi_power_status`).
+- System Monitor integration (processor, memory, disk, last boot).
+- Optional: Raspberry Pi Power Supply Checker integration for the power supply status (`binary_sensor.rpi_power_status`).
 
-Independent community project, not affiliated with, endorsed or published by Raspberry Pi Ltd or Home Assistant. **Raspberry Pi** is a trademark of Raspberry Pi Ltd. License: [AGPL-3.0-only](https://github.com/BeGiBue/home-assistant-system-monitor-card/blob/main/LICENSE).
+Independent community project. Raspberry Pi Ltd and Home Assistant are not affiliated with it and have neither endorsed nor published it. Raspberry Pi is a trademark of Raspberry Pi Ltd. License: [AGPL-3.0-only](https://github.com/BeGiBue/home-assistant-system-monitor-card/blob/main/LICENSE).
 
 ## Deutsch
 
 [English](https://github.com/BeGiBue/home-assistant-system-monitor-card#english) | **Deutsch**
 
-Kompakte Karte zur Überwachung des Hosts, auf dem Home Assistant läuft, vorkonfiguriert für einen **Raspberry Pi 5** mit der Integration **System Monitor**.
+Kompakte Karte zur Überwachung des Hosts, auf dem Home Assistant läuft. Sie ist für einen Raspberry Pi 5 mit der Integration System Monitor vorkonfiguriert.
 
 <img src="https://raw.githubusercontent.com/BeGiBue/home-assistant-system-monitor-card/main/screenshots/system-monitor-normal-350-light.png?v=2" width="350" alt="System Monitor Card im Normalbetrieb">
 
@@ -42,16 +42,16 @@ Kompakte Karte zur Überwachung des Hosts, auf dem Home Assistant läuft, vorkon
 
 - Kacheln für CPU-Auslastung, CPU-Temperatur und Netzteilstatus
 - Balken für Arbeitsspeicher und Speicher mit Prozent, Belegt und Frei
-- Warnfarben nach Schwellwerten; Schwellen der CPU-Temperatur im Editor einstellbar (Standard orange ab 75 °C, rot ab 80 °C, für einen Raspberry Pi 5 ohne Kühlung)
+- Warnfarben nach Schwellwerten. Die Schwellen der CPU-Temperatur sind im Editor einstellbar. Standard für einen Raspberry Pi 5 ohne Kühlung: orange ab 75 °C und rot ab 80 °C
 - Letzter Start im Format von Home Assistant
 - Tippen auf einen Wert öffnet die Details der Entität
-- Folgt dem Theme; grafischer Editor mit nativen Entity-Pickern
+- Folgt dem Theme. Grafischer Editor mit nativen Entity-Pickern
 
-Die Karte erscheint auf Deutsch, wenn Home Assistant auf Deutsch eingestellt ist, sonst auf Englisch.
+Ist Home Assistant auf Deutsch eingestellt, erscheint die Karte auf Deutsch. Sonst erscheint sie auf Englisch.
 
 ### Voraussetzungen
 
-- Integration **System Monitor** (Prozessor, Speicher, Festplatte, letzter Start).
-- Optional: Integration **Raspberry Pi Power Supply Checker** für den Netzteilstatus (`binary_sensor.rpi_power_status`).
+- Integration System Monitor (Prozessor, Speicher, Festplatte, letzter Start).
+- Optional: Integration Raspberry Pi Power Supply Checker für den Netzteilstatus (`binary_sensor.rpi_power_status`).
 
-Unabhängiges Community-Projekt, ohne Verbindung zu Raspberry Pi Ltd oder Home Assistant und von beiden weder unterstützt noch herausgegeben. **Raspberry Pi** ist eine Marke der Raspberry Pi Ltd. Lizenz: [AGPL-3.0-only](https://github.com/BeGiBue/home-assistant-system-monitor-card/blob/main/LICENSE).
+Unabhängiges Community-Projekt ohne Verbindung zu Raspberry Pi Ltd oder Home Assistant. Beide haben es weder unterstützt noch herausgegeben. Raspberry Pi ist eine Marke der Raspberry Pi Ltd. Lizenz: [AGPL-3.0-only](https://github.com/BeGiBue/home-assistant-system-monitor-card/blob/main/LICENSE).
