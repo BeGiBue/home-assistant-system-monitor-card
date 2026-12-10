@@ -28,6 +28,16 @@ The card uses German when Home Assistant is set to German and English otherwise.
 - System Monitor integration (processor, memory, disk, last boot).
 - Optional: Raspberry Pi Power Supply Checker integration for the power supply status (`binary_sensor.rpi_power_status`).
 
+### Installation
+
+1. Open the card in the Marketplace and install it:
+
+   [![Open in the Marketplace](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=BeGiBue&repository=home-assistant-system-monitor-card&category=plugin)
+
+   Without the button: go to Settings → Marketplace and search for "System Monitor Card". Before Home Assistant 2026.11 the same button opens HACS.
+2. Reload the browser. The Marketplace adds the dashboard resource itself. If you manage resources in YAML, add the line shown in the install dialog.
+3. Edit the dashboard, select "Add card" and choose "System Monitor".
+
 Independent community project. Raspberry Pi Ltd and Home Assistant are not affiliated with it and have neither endorsed nor published it. Raspberry Pi is a trademark of Raspberry Pi Ltd. License: [AGPL-3.0-only](https://github.com/BeGiBue/home-assistant-system-monitor-card/blob/main/LICENSE).
 
 ## Deutsch
@@ -53,5 +63,15 @@ Ist Home Assistant auf Deutsch eingestellt, erscheint die Karte auf Deutsch. Son
 
 - Integration System Monitor (Prozessor, Speicher, Festplatte, letzter Start).
 - Optional: Integration Raspberry Pi Power Supply Checker für den Netzteilstatus (`binary_sensor.rpi_power_status`).
+
+### Installation
+
+1. Karte im Marketplace öffnen und installieren:
+
+   [![Im Marketplace öffnen](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=BeGiBue&repository=home-assistant-system-monitor-card&category=plugin)
+
+   Ohne Button: Einstellungen → Marketplace, nach „System Monitor Card“ suchen. Vor Home Assistant 2026.11 führt derselbe Button zu HACS.
+2. Browser neu laden. Die Dashboard-Ressource trägt der Marketplace selbst ein. Wer Ressourcen in YAML pflegt, ergänzt die Zeile aus dem Installationsdialog.
+3. Dashboard bearbeiten, „Karte hinzufügen“ und „System Monitor“ wählen.
 
 Unabhängiges Community-Projekt ohne Verbindung zu Raspberry Pi Ltd oder Home Assistant. Beide haben es weder unterstützt noch herausgegeben. Raspberry Pi ist eine Marke der Raspberry Pi Ltd. Lizenz: [AGPL-3.0-only](https://github.com/BeGiBue/home-assistant-system-monitor-card/blob/main/LICENSE).
