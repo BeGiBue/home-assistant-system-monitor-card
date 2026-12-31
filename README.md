@@ -25,7 +25,7 @@ The card follows the language of Home Assistant: English, French, German, Italia
 
 ### Requirements
 
-- System Monitor integration (processor, memory, disk, last boot).
+- System Monitor integration (processor, memory, disk, last boot). Home Assistant creates the sensors of this integration disabled. Enable the ones you want before you add the card.
 - Optional: Raspberry Pi Power Supply Checker integration for the power supply status (`binary_sensor.rpi_power_status`).
 
 ### Installation
@@ -61,7 +61,7 @@ Die Karte folgt der Sprache von Home Assistant: Deutsch, Englisch, Französisch,
 
 ### Voraussetzungen
 
-- Integration System Monitor (Prozessor, Speicher, Festplatte, letzter Start).
+- Integration System Monitor (Prozessor, Speicher, Festplatte, letzter Start). Home Assistant legt die Sensoren dieser Integration deaktiviert an. Aktiviere die gewünschten, bevor du die Karte hinzufügst.
 - Optional: Integration Raspberry Pi Power Supply Checker für den Netzteilstatus (`binary_sensor.rpi_power_status`).
 
 ### Installation
