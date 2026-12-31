@@ -629,7 +629,7 @@ class SystemMonitorCard extends HTMLElement {
     const img = c.show_image === false ? "" : String(c.image_url || "").trim() || BOARD_IMG;
 
     this.shadowRoot.innerHTML = `<style>${SystemMonitorCard.css}</style>
-<ha-card>${img ? `<img class="bgimg" src="${this._e(img)}" alt="">` : ""}<main>
+<ha-card>${img ? `<img class="bgimg" src="${this._e(img)}" alt="">` : ""}<main class="${!c.memory_percent_entity !== !c.disk_percent_entity ? "single" : ""}">
 
   <div class="title">
     <span class="chip big"><ha-icon icon="${this._e(c.icon || "mdi:raspberry-pi")}"></ha-icon></span>
@@ -695,7 +695,7 @@ h1{margin:0;font-size:1.7em;font-weight:600;line-height:1.1;letter-spacing:-.01e
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6em}
 .tiles.n1{grid-template-columns:minmax(0,1fr)}.tiles.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .setup{padding:1em;color:var(--mut);line-height:1.4}
-.wide .setup{grid-column:1/-1}
+.wide .setup,.wide .single .row{grid-column:1/-1}
 .tile{min-width:0;display:grid;gap:.35em;align-content:start;padding:.7em;background:var(--fill);border:1px solid var(--line);border-radius:1em}
 .tile small{font-size:.85em;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .val{display:flex;align-items:baseline;gap:.25em;min-width:0}

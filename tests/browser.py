@@ -140,6 +140,9 @@ async () => {
     const two = fixture({states: pc, config: {temperature_entity: ''}}).card;
     const w = part(two, 'cpu').getBoundingClientRect().width, m = part(two, 'mem').getBoundingClientRect().width;
     check('PC ohne Netzteil-Sensor: Kachel entfällt, der Rest füllt die Breite', !part(two, 'power') && !part(two, 'temp') && Math.abs(w - m) < 2);
+    const one = fixture({width: 800, states: pc, config: {disk_percent_entity: ''}}).card;
+    await frames();
+    check('Breit, nur ein Balken: er füllt die Zeile', Math.abs(part(one, 'mem').getBoundingClientRect().width - q(one, '.tiles').getBoundingClientRect().width) < 2);
     const Card = customElements.get('system-monitor'), n = (x) => Object.keys(x).filter((k) => k.endsWith('_entity')).length;
     check('Neue Karte: nur vorhandene Entitäten', n(Card.getStubConfig()) === 0 && n(Card.getStubConfig({states: baseStates()})) === Object.keys(baseStates()).length && Card.getStubConfig().show_image === true);
     const tone = (v, u) => { const x = baseStates(); x['sensor.system_monitor_processor_temperature'] = st(v, u); return part(fixture({states: x}).card, 'temp').className; };
