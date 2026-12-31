@@ -21,11 +21,11 @@ Compact card for monitoring the host Home Assistant runs on. It is preconfigured
 - Tapping a value opens the entity's details
 - Follows your theme. Visual editor with native entity pickers
 
-The card uses German when Home Assistant is set to German and English otherwise.
+The card follows the language of Home Assistant: English, French, German, Italian, Portuguese, Spanish and Ukrainian. All other languages show English.
 
 ### Requirements
 
-- System Monitor integration (processor, memory, disk, last boot).
+- System Monitor integration (processor, memory, disk, last boot). Home Assistant creates the sensors of this integration disabled. Enable the ones you want before you add the card.
 - Optional: Raspberry Pi Power Supply Checker integration for the power supply status (`binary_sensor.rpi_power_status`).
 
 ### Installation
@@ -57,11 +57,11 @@ Kompakte Karte zur Überwachung des Hosts, auf dem Home Assistant läuft. Sie is
 - Tippen auf einen Wert öffnet die Details der Entität
 - Folgt dem Theme. Grafischer Editor mit nativen Entity-Pickern
 
-Ist Home Assistant auf Deutsch eingestellt, erscheint die Karte auf Deutsch. Sonst erscheint sie auf Englisch.
+Die Karte folgt der Sprache von Home Assistant: Deutsch, Englisch, Französisch, Italienisch, Portugiesisch, Spanisch und Ukrainisch. Bei allen anderen Sprachen erscheint sie auf Englisch.
 
 ### Voraussetzungen
 
-- Integration System Monitor (Prozessor, Speicher, Festplatte, letzter Start).
+- Integration System Monitor (Prozessor, Speicher, Festplatte, letzter Start). Home Assistant legt die Sensoren dieser Integration deaktiviert an. Aktiviere die gewünschten, bevor du die Karte hinzufügst.
 - Optional: Integration Raspberry Pi Power Supply Checker für den Netzteilstatus (`binary_sensor.rpi_power_status`).
 
 ### Installation

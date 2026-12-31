@@ -1,7 +1,7 @@
 /*
  * System Monitor Card — kompakte Home Assistant Custom Card zur Überwachung
  * eines Hosts (vorkonfiguriert für Raspberry Pi 5 mit der Integration "System Monitor").
- * Version 2.3.1 — AGPL-3.0-only — BeGiBue
+ * Version 2.4.0 — AGPL-3.0-only — BeGiBue
  * https://github.com/BeGiBue/home-assistant-system-monitor-card
  *
  * Installation: siehe README.md (HACS) oder manuell:
@@ -11,13 +11,13 @@
  *   3. Karte hinzufügen:  type: custom:system-monitor
  */
 
-const SYSTEM_MONITOR_CARD_VERSION = "2.3.1";
+const SYSTEM_MONITOR_CARD_VERSION = "2.4.0";
 
 // Eingebettete Platinen-Illustration (eigene Zeichnung, ohne Logo); optional per image_url ersetzbar
 const BOARD_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 118"><defs><linearGradient id="pcb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f9a52"/><stop offset="1" stop-color="#1b6d38"/></linearGradient><linearGradient id="met" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1f3f6"/><stop offset="1" stop-color="#aeb4be"/></linearGradient><linearGradient id="soc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9dde3"/><stop offset="1" stop-color="#8f96a2"/></linearGradient><linearGradient id="usb3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#1d4fb8"/></linearGradient><linearGradient id="usb2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4f58"/><stop offset="1" stop-color="#23262c"/></linearGradient></defs><rect x="6" y="6" width="168" height="106" rx="8" fill="url(#pcb)" stroke="#124f28" stroke-width="1.5"/><rect x="9" y="9" width="162" height="100" rx="6" fill="none" stroke="#ffffff" stroke-opacity=".12"/><path d="M24 30H58" stroke="#ffffff" stroke-opacity=".10" stroke-width="1"/><path d="M24 36H58" stroke="#ffffff" stroke-opacity=".10" stroke-width="1"/><path d="M24 42H58" stroke="#ffffff" stroke-opacity=".10" stroke-width="1"/><circle cx="16" cy="16" r="4.6" fill="#d8b24a"/><circle cx="16" cy="16" r="2.6" fill="#0f3d20"/><circle cx="16" cy="102" r="4.6" fill="#d8b24a"/><circle cx="16" cy="102" r="2.6" fill="#0f3d20"/><circle cx="122" cy="16" r="4.6" fill="#d8b24a"/><circle cx="122" cy="16" r="2.6" fill="#0f3d20"/><circle cx="122" cy="102" r="4.6" fill="#d8b24a"/><circle cx="122" cy="102" r="2.6" fill="#0f3d20"/><rect x="30" y="10" width="86" height="11" rx="1.5" fill="#1a1c20"/><rect x="33.0" y="12" width="2.2" height="2.2" fill="#e6c25a"/><rect x="33.0" y="16.4" width="2.2" height="2.2" fill="#e6c25a"/><rect x="37.2" y="12" width="2.2" height="2.2" fill="#e6c25a"/><rect x="37.2" y="16.4" width="2.2" height="2.2" fill="#e6c25a"/><rect x="41.4" y="12" width="2.2" height="2.2" fill="#e6c25a"/><rect x="41.4" y="16.4" width="2.2" height="2.2" fill="#e6c25a"/><rect x="45.6" y="12" width="2.2" height="2.2" fill="#e6c25a"/><rect x="45.6" y="16.4" width="2.2" height="2.2" fill="#e6c25a"/><rect x="49.8" y="12" width="2.2" height="2.2" fill="#e6c25a"/><rect x="49.8" y="16.4" width="2.2" height="2.2" fill="#e6c25a"/><rect x="54.0" y="12" width="2.2" height="2.2" fill="#e6c25a"/><rect x="54.0" y="16.4" width="2.2" height="2.2" fill="#e6c25a"/><rect x="58.2" y="12" width="2.2" height="2.2" fill="#e6c25a"/><rect x="58.2" y="16.4" width="2.2" height="2.2" fill="#e6c25a"/><rect x="62.4" y="12" width="2.2" height="2.2" fill="#e6c25a"/><rect x="62.4" y="16.4" width="2.2" height="2.2" fill="#e6c25a"/><rect x="66.6" y="12" width="2.2" height="2.2" fill="#e6c25a"/><rect x="66.6" y="16.4" width="2.2" height="2.2" fill="#e6c25a"/><rect x="70.8" y="12" width="2.2" height="2.2" fill="#e6c25a"/><rect x="70.8" y="16.4" width="2.2" height="2.2" fill="#e6c25a"/><rect x="75.0" y="12" width="2.2" height="2.2" fill="#e6c25a"/><rect x="75.0" y="16.4" width="2.2" height="2.2" fill="#e6c25a"/><rect x="79.2" y="12" width="2.2" height="2.2" fill="#e6c25a"/><rect x="79.2" y="16.4" width="2.2" height="2.2" fill="#e6c25a"/><rect x="83.4" y="12" width="2.2" height="2.2" fill="#e6c25a"/><rect x="83.4" y="16.4" width="2.2" height="2.2" fill="#e6c25a"/><rect x="87.6" y="12" width="2.2" height="2.2" fill="#e6c25a"/><rect x="87.6" y="16.4" width="2.2" height="2.2" fill="#e6c25a"/><rect x="91.8" y="12" width="2.2" height="2.2" fill="#e6c25a"/><rect x="91.8" y="16.4" width="2.2" height="2.2" fill="#e6c25a"/><rect x="96.0" y="12" width="2.2" height="2.2" fill="#e6c25a"/><rect x="96.0" y="16.4" width="2.2" height="2.2" fill="#e6c25a"/><rect x="100.2" y="12" width="2.2" height="2.2" fill="#e6c25a"/><rect x="100.2" y="16.4" width="2.2" height="2.2" fill="#e6c25a"/><rect x="104.4" y="12" width="2.2" height="2.2" fill="#e6c25a"/><rect x="104.4" y="16.4" width="2.2" height="2.2" fill="#e6c25a"/><rect x="108.6" y="12" width="2.2" height="2.2" fill="#e6c25a"/><rect x="108.6" y="16.4" width="2.2" height="2.2" fill="#e6c25a"/><rect x="112.8" y="12" width="2.2" height="2.2" fill="#e6c25a"/><rect x="112.8" y="16.4" width="2.2" height="2.2" fill="#e6c25a"/><rect x="60" y="36" width="40" height="40" rx="4" fill="#202328"/><rect x="63" y="39" width="34" height="34" rx="3" fill="url(#soc)" stroke="#6f7580" stroke-width="1"/><rect x="68" y="44" width="24" height="24" rx="2" fill="none" stroke="#ffffff" stroke-opacity=".45"/><rect x="106" y="40" width="22" height="26" rx="2.5" fill="#17191d"/><rect x="109" y="43" width="16" height="3" fill="#ffffff" fill-opacity=".14"/><rect x="28" y="44" width="24" height="18" rx="2" fill="url(#met)" stroke="#8d939d" stroke-width=".8"/><rect x="30" y="70" width="7" height="4" rx=".8" fill="#161719"/><rect x="40" y="70" width="7" height="4" rx=".8" fill="#161719"/><rect x="50" y="70" width="7" height="4" rx=".8" fill="#161719"/><rect x="104" y="74" width="5" height="8" rx=".8" fill="#161719"/><rect x="112" y="74" width="5" height="8" rx=".8" fill="#161719"/><rect x="60" y="84" width="10" height="5" rx=".8" fill="#161719"/><rect x="2" y="48" width="20" height="24" rx="2" fill="#2a2d33"/><rect x="4" y="52" width="14" height="16" rx="1" fill="#14161a"/><rect x="130" y="10" width="16" height="6" rx="1" fill="#f0f0ee"/><rect x="130" y="100" width="16" height="6" rx="1" fill="#f0f0ee"/><rect x="22" y="104" width="15" height="9" rx="2.5" fill="url(#met)" stroke="#8d939d" stroke-width=".8"/><rect x="26" y="107" width="7" height="3" rx="1.5" fill="#1a1c20"/><rect x="46" y="104" width="14" height="9" rx="1.5" fill="url(#met)" stroke="#8d939d" stroke-width=".8"/><rect x="49" y="107" width="8" height="3" fill="#1a1c20"/><rect x="66" y="104" width="14" height="9" rx="1.5" fill="url(#met)" stroke="#8d939d" stroke-width=".8"/><rect x="69" y="107" width="8" height="3" fill="#1a1c20"/><rect x="136" y="20" width="40" height="32" rx="2" fill="url(#met)" stroke="#8d939d" stroke-width="1"/><rect x="150" y="26" width="22" height="20" rx="1.5" fill="#14161a"/><rect x="152" y="28" width="18" height="3" fill="#e6c25a" fill-opacity=".8"/><circle cx="142" cy="26" r="1.6" fill="#7bd88f"/><circle cx="142" cy="32" r="1.6" fill="#f2b84b"/><rect x="136" y="54" width="40" height="26" rx="2" fill="url(#usb3)" stroke="#173f94" stroke-width="1"/><rect x="152" y="58" width="20" height="7" fill="#0c1220"/><rect x="152" y="69" width="20" height="7" fill="#0c1220"/><rect x="136" y="82" width="40" height="26" rx="2" fill="url(#usb2)" stroke="#16181c" stroke-width="1"/><rect x="152" y="86" width="20" height="7" fill="#0c0d10"/><rect x="152" y="97" width="20" height="7" fill="#0c0d10"/></svg>';
 const BOARD_IMG = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(BOARD_SVG);
 
-// Language: German when Home Assistant uses German, otherwise English.
+// Language: follows Home Assistant, regional variants use the base language, all others English.
 const SM_I18N={
   "en": {
     "l_title": "Title",
@@ -54,7 +54,8 @@ const SM_I18N={
     "used": "Used",
     "free": "Free",
     "last_start": "Last boot",
-    "description": "Compact monitoring card for a host, e.g. Raspberry Pi 5 (System Monitor integration)."
+    "description": "Compact monitoring card for a host, e.g. Raspberry Pi 5 (System Monitor integration).",
+    "setup": "Select the entities of your host in the card settings."
   },
   "de": {
     "l_title": "Titel",
@@ -91,10 +92,201 @@ const SM_I18N={
     "used": "Belegt",
     "free": "Frei",
     "last_start": "Letzter Start",
-    "description": "Kompakte Monitoring-Karte für einen Host, z. B. Raspberry Pi 5 (Integration System Monitor)."
+    "description": "Kompakte Monitoring-Karte für einen Host, z. B. Raspberry Pi 5 (Integration System Monitor).",
+    "setup": "Wähle die Entitäten deines Geräts in den Karteneinstellungen aus."
+  },
+  "es": {
+    "l_title": "Título",
+    "l_subtitle": "Subtítulo",
+    "l_icon": "Icono",
+    "l_show_image": "Mostrar imagen del dispositivo",
+    "l_image_url": "Imagen propia del dispositivo (URL, opcional)",
+    "l_cpu_entity": "Uso de la CPU",
+    "l_temperature_entity": "Temperatura de la CPU",
+    "l_temperature_warning": "Temperatura: naranja a partir de (°C)",
+    "l_temperature_critical": "Temperatura: rojo a partir de (°C)",
+    "l_power_entity": "Alimentación / tensión baja",
+    "l_memory_percent_entity": "RAM usada (%)",
+    "l_memory_used_entity": "RAM usada",
+    "l_memory_free_entity": "RAM libre",
+    "l_disk_percent_entity": "Almacenamiento usado (%)",
+    "l_disk_used_entity": "Almacenamiento usado",
+    "l_disk_free_entity": "Almacenamiento libre",
+    "l_last_start_entity": "Último arranque",
+    "s_general": "General",
+    "s_system": "Sistema",
+    "s_memory": "Memoria",
+    "s_disk": "Almacenamiento",
+    "s_boot": "Arranque",
+    "h_image_url": "Vacío = ilustración integrada; si no, p. ej. /local/images/pi5.png",
+    "h_temperature_warning": "Predeterminado: 75 °C (Raspberry Pi 5 sin refrigeración, en reposo unos 65 °C). Con Active Cooler, p. ej. 70 °C.",
+    "h_temperature_critical": "Predeterminado: 80 °C. A partir de ahí, la Raspberry Pi reduce la velocidad de la CPU.",
+    "memory": "Memoria",
+    "disk": "Disco",
+    "temperature": "Temperatura",
+    "warning": "Aviso",
+    "voltage": "Tensión",
+    "power_supply": "Alimentación",
+    "used": "Usado",
+    "free": "Libre",
+    "last_start": "Último arranque",
+    "description": "Tarjeta compacta para supervisar un equipo, p. ej. Raspberry Pi 5 (integración System Monitor).",
+    "setup": "Selecciona las entidades de tu equipo en los ajustes de la tarjeta."
+  },
+  "fr": {
+    "l_title": "Titre",
+    "l_subtitle": "Sous-titre",
+    "l_icon": "Icône",
+    "l_show_image": "Afficher l'image de l'appareil",
+    "l_image_url": "Image personnalisée de l'appareil (URL, facultatif)",
+    "l_cpu_entity": "Utilisation du CPU",
+    "l_temperature_entity": "Température du CPU",
+    "l_temperature_warning": "Température : orange à partir de (°C)",
+    "l_temperature_critical": "Température : rouge à partir de (°C)",
+    "l_power_entity": "Alimentation / sous-tension",
+    "l_memory_percent_entity": "RAM utilisée (%)",
+    "l_memory_used_entity": "RAM utilisée",
+    "l_memory_free_entity": "RAM libre",
+    "l_disk_percent_entity": "Stockage utilisé (%)",
+    "l_disk_used_entity": "Stockage utilisé",
+    "l_disk_free_entity": "Stockage libre",
+    "l_last_start_entity": "Dernier démarrage",
+    "s_general": "Général",
+    "s_system": "Système",
+    "s_memory": "Mémoire",
+    "s_disk": "Stockage",
+    "s_boot": "Démarrage",
+    "h_image_url": "Vide = illustration intégrée, sinon par ex. /local/images/pi5.png",
+    "h_temperature_warning": "Par défaut 75 °C (Raspberry Pi 5 sans refroidissement, au repos environ 65 °C). Avec Active Cooler, par ex. 70 °C.",
+    "h_temperature_critical": "Par défaut 80 °C : à partir de là, le Raspberry Pi ralentit le CPU.",
+    "memory": "Mémoire",
+    "disk": "Stockage",
+    "temperature": "Température",
+    "warning": "Alerte",
+    "voltage": "Tension",
+    "power_supply": "Alimentation",
+    "used": "Utilisé",
+    "free": "Libre",
+    "last_start": "Dernier démarrage",
+    "description": "Carte compacte pour surveiller une machine, par ex. Raspberry Pi 5 (intégration System Monitor).",
+    "setup": "Sélectionnez les entités de votre machine dans les paramètres de la carte."
+  },
+  "it": {
+    "l_title": "Titolo",
+    "l_subtitle": "Sottotitolo",
+    "l_icon": "Icona",
+    "l_show_image": "Mostra immagine del dispositivo",
+    "l_image_url": "Immagine personalizzata del dispositivo (URL, facoltativa)",
+    "l_cpu_entity": "Utilizzo della CPU",
+    "l_temperature_entity": "Temperatura della CPU",
+    "l_temperature_warning": "Temperatura: arancione da (°C)",
+    "l_temperature_critical": "Temperatura: rosso da (°C)",
+    "l_power_entity": "Alimentazione / sottotensione",
+    "l_memory_percent_entity": "RAM usata (%)",
+    "l_memory_used_entity": "RAM usata",
+    "l_memory_free_entity": "RAM libera",
+    "l_disk_percent_entity": "Archiviazione usata (%)",
+    "l_disk_used_entity": "Archiviazione usata",
+    "l_disk_free_entity": "Archiviazione libera",
+    "l_last_start_entity": "Ultimo avvio",
+    "s_general": "Generale",
+    "s_system": "Sistema",
+    "s_memory": "Memoria",
+    "s_disk": "Archiviazione",
+    "s_boot": "Avvio",
+    "h_image_url": "Vuoto = illustrazione integrata, altrimenti ad es. /local/images/pi5.png",
+    "h_temperature_warning": "Predefinito 75 °C (Raspberry Pi 5 senza raffreddamento, a riposo circa 65 °C). Con Active Cooler ad es. 70 °C.",
+    "h_temperature_critical": "Predefinito 80 °C: da qui il Raspberry Pi rallenta la CPU.",
+    "memory": "Memoria",
+    "disk": "Disco",
+    "temperature": "Temperatura",
+    "warning": "Avviso",
+    "voltage": "Tensione",
+    "power_supply": "Alimentazione",
+    "used": "In uso",
+    "free": "Liberi",
+    "last_start": "Ultimo avvio",
+    "description": "Scheda compatta per monitorare un dispositivo, ad es. Raspberry Pi 5 (integrazione System Monitor).",
+    "setup": "Seleziona le entità del tuo dispositivo nelle impostazioni della scheda."
+  },
+  "pt": {
+    "l_title": "Título",
+    "l_subtitle": "Subtítulo",
+    "l_icon": "Ícone",
+    "l_show_image": "Mostrar imagem do dispositivo",
+    "l_image_url": "Imagem própria do dispositivo (URL, opcional)",
+    "l_cpu_entity": "Utilização da CPU",
+    "l_temperature_entity": "Temperatura da CPU",
+    "l_temperature_warning": "Temperatura: laranja a partir de (°C)",
+    "l_temperature_critical": "Temperatura: vermelho a partir de (°C)",
+    "l_power_entity": "Alimentação / subtensão",
+    "l_memory_percent_entity": "RAM usada (%)",
+    "l_memory_used_entity": "RAM usada",
+    "l_memory_free_entity": "RAM livre",
+    "l_disk_percent_entity": "Armazenamento usado (%)",
+    "l_disk_used_entity": "Armazenamento usado",
+    "l_disk_free_entity": "Armazenamento livre",
+    "l_last_start_entity": "Último arranque",
+    "s_general": "Geral",
+    "s_system": "Sistema",
+    "s_memory": "Memória",
+    "s_disk": "Armazenamento",
+    "s_boot": "Arranque",
+    "h_image_url": "Vazio = ilustração incluída; caso contrário, p. ex. /local/images/pi5.png",
+    "h_temperature_warning": "Predefinição: 75 °C (Raspberry Pi 5 sem arrefecimento, em repouso cerca de 65 °C). Com Active Cooler, p. ex. 70 °C.",
+    "h_temperature_critical": "Predefinição: 80 °C. A partir daí, o Raspberry Pi abranda a CPU.",
+    "memory": "Memória",
+    "disk": "Disco",
+    "temperature": "Temperatura",
+    "warning": "Aviso",
+    "voltage": "Tensão",
+    "power_supply": "Alimentação",
+    "used": "Usado",
+    "free": "Livre",
+    "last_start": "Último arranque",
+    "description": "Cartão compacto para monitorizar um equipamento, p. ex. Raspberry Pi 5 (integração System Monitor).",
+    "setup": "Selecione as entidades do seu equipamento nas definições do cartão."
+  },
+  "uk": {
+    "l_title": "Заголовок",
+    "l_subtitle": "Підзаголовок",
+    "l_icon": "Піктограма",
+    "l_show_image": "Показувати зображення пристрою",
+    "l_image_url": "Власне зображення пристрою (URL, необов'язково)",
+    "l_cpu_entity": "Завантаження процесора",
+    "l_temperature_entity": "Температура процесора",
+    "l_temperature_warning": "Температура: помаранчевий від (°C)",
+    "l_temperature_critical": "Температура: червоний від (°C)",
+    "l_power_entity": "Живлення / знижена напруга",
+    "l_memory_percent_entity": "Зайнято RAM (%)",
+    "l_memory_used_entity": "Зайнято RAM",
+    "l_memory_free_entity": "Вільно RAM",
+    "l_disk_percent_entity": "Зайнято сховища (%)",
+    "l_disk_used_entity": "Зайнято сховища",
+    "l_disk_free_entity": "Вільно сховища",
+    "l_last_start_entity": "Останній запуск",
+    "s_general": "Загальне",
+    "s_system": "Система",
+    "s_memory": "Пам'ять",
+    "s_disk": "Сховище",
+    "s_boot": "Запуск",
+    "h_image_url": "Порожньо = вбудована ілюстрація, інакше, напр., /local/images/pi5.png",
+    "h_temperature_warning": "Типово 75 °C (Raspberry Pi 5 без охолодження, у спокої близько 65 °C). З Active Cooler, напр., 70 °C.",
+    "h_temperature_critical": "Типово 80 °C: від цієї температури Raspberry Pi сповільнює процесор.",
+    "memory": "Пам'ять",
+    "disk": "Сховище",
+    "temperature": "Температура",
+    "warning": "Увага",
+    "voltage": "Напруга",
+    "power_supply": "Живлення",
+    "used": "Зайнято",
+    "free": "Вільно",
+    "last_start": "Останній запуск",
+    "description": "Компактна картка для моніторингу пристрою, напр., Raspberry Pi 5 (інтеграція System Monitor).",
+    "setup": "Виберіть сутності свого пристрою в налаштуваннях картки."
   }
 };
-const SMLang=(hass)=>String(hass?.locale?.language||hass?.language||globalThis.document?.querySelector?.("home-assistant")?.hass?.locale?.language||globalThis.document?.documentElement?.lang||globalThis.navigator?.language||"en").toLowerCase().startsWith("de")?"de":"en";
+const SMLang=(hass)=>{const l=String(hass?.locale?.language||hass?.language||globalThis.document?.querySelector?.("home-assistant")?.hass?.locale?.language||globalThis.document?.documentElement?.lang||globalThis.navigator?.language||"en").toLowerCase().split(/[-_]/)[0];return Object.hasOwn(SM_I18N,l)?l:"en";};
 const SMT=(hass)=>SM_I18N[SMLang(hass)];
 
 const DEF = {
@@ -130,13 +322,14 @@ class SystemMonitorCard extends HTMLElement {
   constructor() {
     super();
     this.attachShadow({ mode: "open" });
+    this._raw = {};
     this._config = { ...DEF };
     this._sig = "";
     this._parts = {};
   }
 
-  static getStubConfig() {
-    return { ...DEF };
+  static getStubConfig(hass) {
+    return Object.fromEntries(Object.entries(DEF).filter(([k, v]) => !k.endsWith("_entity") || hass?.states?.[v]));
   }
 
   static getConfigForm() {
@@ -159,14 +352,27 @@ class SystemMonitorCard extends HTMLElement {
     };
   }
 
+  // Voreingestellte Entitäten gelten nur, wenn es sie gibt (auch vor dem ersten Zustand, laut Register);
+  // selbst eingetragene immer. Bausteine ohne Entität entfallen.
+  _resolve() {
+    const h = this._hass, r = this._raw, c = { ...DEF, ...r };
+    if (h) {
+      Object.keys(DEF).filter((k) => k.endsWith("_entity") && (r[k] === undefined || r[k] === null))
+        .forEach((k) => { c[k] = h.states?.[DEF[k]] || h.entities?.[DEF[k]] ? DEF[k] : ""; });
+    }
+    this._config = c;
+  }
+
   setConfig(c) {
-    this._config = { ...DEF, ...c };
+    this._raw = { ...c };
+    this._resolve();
     this._sig = "";
     this._update();
   }
 
   set hass(h) {
     this._hass = h;
+    this._resolve();
     this._update();
   }
   get hass() {
@@ -293,7 +499,9 @@ class SystemMonitorCard extends HTMLElement {
 
   // Farbe nach Schwellwerten (warn/err): höher = schlechter; im Normalbereich Akzentfarbe, ohne Wert grau
   _level(id, warn, err) {
-    const n = this._n(id);
+    let n = this._n(id);
+    // Die Temperaturschwellen sind in °C angegeben, auch wenn Home Assistant °F anzeigt
+    if (/°\s*F/.test(this._s(id)?.attributes?.unit_of_measurement || "")) n = (n - 32) * 5 / 9;
     if (!Number.isFinite(n)) return "neutral";
     if (n >= err) return "error";
     if (n >= warn) return "warning";
@@ -329,7 +537,7 @@ class SystemMonitorCard extends HTMLElement {
     return {
       cls: `panel row tone-${this._level(percentId, warn, err)}`,
       w: Number.isFinite(n) ? Math.max(0, Math.min(100, n)) : 0,
-      t: { l: title, v: x.v, u: x.u, used: `${T.used} ${this._f(usedId)}`, free: `${T.free} ${this._f(freeId)}` },
+      t: { l: title, v: x.v, u: x.u, used: usedId ? `${T.used} ${this._f(usedId)}` : "", free: freeId ? `${T.free} ${this._f(freeId)}` : "" },
     };
   }
 
@@ -416,29 +624,27 @@ class SystemMonitorCard extends HTMLElement {
 
   _build(p) {
     const c = this._config;
+    const shown = [["cpu", c.cpu_entity], ["temp", c.temperature_entity], ["power", c.power_entity]].filter(([, id]) => id);
+    const tiles = shown.map(([key, id]) => this._tileHtml(key, p[key], id)).join(""), count = shown.length;
     const img = c.show_image === false ? "" : String(c.image_url || "").trim() || BOARD_IMG;
 
     this.shadowRoot.innerHTML = `<style>${SystemMonitorCard.css}</style>
-<ha-card>${img ? `<img class="bgimg" src="${this._e(img)}" alt="">` : ""}<main>
+<ha-card>${img ? `<img class="bgimg" src="${this._e(img)}" alt="">` : ""}<main class="${!c.memory_percent_entity !== !c.disk_percent_entity ? "single" : ""}">
 
   <div class="title">
     <span class="chip big"><ha-icon icon="${this._e(c.icon || "mdi:raspberry-pi")}"></ha-icon></span>
     <div class="tt"><h1>${this._e(c.title)}</h1><p>${this._e(c.subtitle)}</p></div>
   </div>
 
-  <section class="tiles">
-    ${this._tileHtml("cpu", p.cpu, c.cpu_entity)}
-    ${this._tileHtml("temp", p.temp, c.temperature_entity)}
-    ${this._tileHtml("power", p.power, c.power_entity)}
-  </section>
+  ${tiles ? `<section class="tiles n${count}">${tiles}</section>` : ""}
+  ${c.memory_percent_entity ? this._barHtml("mem", p.mem, "mdi:memory", c.memory_percent_entity, c.memory_used_entity, c.memory_free_entity) : ""}
+  ${c.disk_percent_entity ? this._barHtml("disk", p.disk, "mdi:harddisk", c.disk_percent_entity, c.disk_used_entity, c.disk_free_entity) : ""}
 
-  ${this._barHtml("mem", p.mem, "mdi:memory", c.memory_percent_entity, c.memory_used_entity, c.memory_free_entity)}
-  ${this._barHtml("disk", p.disk, "mdi:harddisk", c.disk_percent_entity, c.disk_used_entity, c.disk_free_entity)}
-
-  <button class="${p.boot.cls}" data-part="boot" data-more="${this._e(c.last_start_entity)}">
+  ${c.last_start_entity ? `<button class="${p.boot.cls}" data-part="boot" data-more="${this._e(c.last_start_entity)}">
     <span class="chip"><ha-icon icon="mdi:clock-outline"></ha-icon></span>
     <span class="at">${this._field(p.boot, "l", "b")}${this._field(p.boot, "v", "small")}</span>
-  </button>
+  </button>` : ""}
+  ${tiles || c.memory_percent_entity || c.disk_percent_entity || c.last_start_entity ? "" : `<div class="panel setup">${this._e(SMT(this._hass).setup)}</div>`}
 
 </main></ha-card>`;
 
@@ -487,6 +693,9 @@ h1{margin:0;font-size:1.7em;font-weight:600;line-height:1.1;letter-spacing:-.01e
   -webkit-mask-image:radial-gradient(ellipse 80% 85% at 60% 40%,#000 45%,transparent 100%);mask-image:radial-gradient(ellipse 80% 85% at 60% 40%,#000 45%,transparent 100%)}
 
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6em}
+.tiles.n1{grid-template-columns:minmax(0,1fr)}.tiles.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.setup{padding:1em;color:var(--mut);line-height:1.4}
+.wide .setup,.wide .single .row{grid-column:1/-1}
 .tile{min-width:0;display:grid;gap:.35em;align-content:start;padding:.7em;background:var(--fill);border:1px solid var(--line);border-radius:1em}
 .tile small{font-size:.85em;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .val{display:flex;align-items:baseline;gap:.25em;min-width:0}

@@ -126,12 +126,27 @@ async () => {
       part(card, 'mem').classList.contains('tone-neutral') && q(card, '[data-part="mem"] .bar u').style.width === '0%');
     check('Unbekannte Temperatur und Netzteil: „—", grau', text(card, '[data-part="temp"] [data-k="v"]') === '—' && part(card, 'temp').classList.contains('tone-neutral') &&
       text(card, '[data-part="power"] [data-k="v"]') === '—' && part(card, 'power').classList.contains('tone-neutral'));
-    check('Fehlende Entität: „—"', text(card, '[data-part="disk"] [data-k="used"]') === 'Belegt —');
+    check('Voreingestellte Entität fehlt: Angabe entfällt', text(card, '[data-part="disk"] [data-k="used"]') === '' && /^Frei/.test(text(card, '[data-part="disk"] [data-k="free"]')));
+    const own = fixture({states: s, config: {disk_used_entity: 'sensor.weg'}}).card;
+    check('Selbst gewählte Entität fehlt: „—"', text(own, '[data-part="disk"] [data-k="used"]') === 'Belegt —');
     s['sensor.system_monitor_memory_use_percent'] = st('250', '%');
     set({...s});
     check('Balken bleibt auf 0–100 % begrenzt', q(card, '[data-part="mem"] .bar u').style.width === '100%');
     const empty = fixture({states: {}}).card;
-    check('Ohne jede Entität: Aufbau ohne Fehler, alle Werte „—"', text(empty, '[data-part="cpu"] [data-k="v"]') === '—' && text(empty, '[data-part="boot"] [data-k="v"]') === '—');
+    check('Ohne jede Entität: Hinweis statt leerer Kacheln', !q(empty, '[data-part]') && text(empty, '.setup') === SM_I18N.de.setup);
+    empty.hass = {...empty._hass, entities: {'sensor.system_monitor_processor_use': {}}};
+    check('Startphase: Vorgabe ist nur im Register bekannt, Kachel erscheint', !!part(empty, 'cpu') && empty.shadowRoot.querySelectorAll('[data-part]').length === 1);
+    const pc = baseStates(); delete pc['binary_sensor.rpi_power_status'];
+    const two = fixture({states: pc, config: {temperature_entity: ''}}).card;
+    const w = part(two, 'cpu').getBoundingClientRect().width, m = part(two, 'mem').getBoundingClientRect().width;
+    check('PC ohne Netzteil-Sensor: Kachel entfällt, der Rest füllt die Breite', !part(two, 'power') && !part(two, 'temp') && Math.abs(w - m) < 2);
+    const one = fixture({width: 800, states: pc, config: {disk_percent_entity: ''}}).card;
+    await frames();
+    check('Breit, nur ein Balken: er füllt die Zeile', Math.abs(part(one, 'mem').getBoundingClientRect().width - q(one, '.tiles').getBoundingClientRect().width) < 2);
+    const Card = customElements.get('system-monitor'), n = (x) => Object.keys(x).filter((k) => k.endsWith('_entity')).length;
+    check('Neue Karte: nur vorhandene Entitäten', n(Card.getStubConfig()) === 0 && n(Card.getStubConfig({states: baseStates()})) === Object.keys(baseStates()).length && Card.getStubConfig().show_image === true);
+    const tone = (v, u) => { const x = baseStates(); x['sensor.system_monitor_processor_temperature'] = st(v, u); return part(fixture({states: x}).card, 'temp').className; };
+    check('Temperatur: Farben gelten in °C und °F', /primary/.test(tone('118', '°F')) && /warning/.test(tone('170', '°F')) && /error/.test(tone('178', '°F')) && /primary/.test(tone('48', '°C')) && /error/.test(tone('81', '°C')));
   }
 
   // ---- HTML-Injection: erster Aufbau und Aktualisierung ----
@@ -148,6 +163,25 @@ async () => {
     check('Injection über Zustände und Einheiten bleibt bei der Aktualisierung Text',
       clean(c2.shadowRoot) && text(c2, '[data-part="cpu"] [data-k="u"]').includes('<img id="injected"') && text(c2, '[data-part="boot"] [data-k="v"]').includes('<img id="injected"') &&
       text(c2, '[data-part="mem"] [data-k="used"]').includes('<img id="injected"'));
+  }
+
+  // ---- Sprachen ----
+  {
+    const I = SM_I18N, keys = Object.keys(I.en).join();
+    check('Alle Sprachen haben dieselben Texte, keiner ist leer', Object.keys(I).sort().join() === 'de,en,es,fr,it,pt,uk' && Object.values(I).every((t) => Object.keys(t).join() === keys && Object.values(t).every((v) => v.trim())));
+    const label = (language) => text(fixture({language}).card, '[data-part="boot"] b');
+    check('Regionale Varianten nutzen die Grundsprache, andere Englisch', label('pt-BR') === I.pt.last_start && label('es-419') === I.es.last_start && label('nl') === I.en.last_start);
+    for (const language of Object.keys(I)) for (const width of [300, 350, 800]) {
+      const s = baseStates(), bad = [];
+      for (const low of ['off', 'on']) {
+        s['binary_sensor.rpi_power_status'] = st(low);
+        const {card} = fixture({width, language, states: s});
+        await frames();
+        const r = q(card, 'ha-card').getBoundingClientRect();
+        bad.push(...[...card.shadowRoot.querySelectorAll('.tile small, .tile b, .rt b, .uf span, .at b, .at small')].filter((e) => e.clientWidth && e.scrollWidth > e.clientWidth + 1 || e.getBoundingClientRect().right > r.right).map((e) => e.textContent));
+      }
+      check(`${language}, ${width} px: Texte passen` + (bad.length ? ': ' + [...new Set(bad)].join(' | ') : ''), bad.length === 0);
+    }
   }
 
   // ---- Bild-Optionen und Sprache ----
@@ -324,7 +358,7 @@ def main():
         page = browser.new_page(viewport={"width": 1200, "height": 1000})
         page.on("pageerror", lambda e: errors.append(str(e)))
         page.set_content(PAGE)
-        page.add_script_tag(content=source)
+        page.add_script_tag(content=source.replace("const SM_I18N=", "const SM_I18N=window.SM_I18N=", 1))
         results = page.evaluate(TEST_JS)
         results.append({"name": "keine JavaScript-Fehler", "pass": not errors})
         if "--preview" in sys.argv:
