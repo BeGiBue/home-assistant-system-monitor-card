@@ -21,7 +21,7 @@ Compact card for monitoring the host Home Assistant runs on. It is preconfigured
 - Tapping a value opens the entity's details
 - Follows your theme. Visual editor with native entity pickers
 
-The card uses German when Home Assistant is set to German and English otherwise.
+The card follows the language of Home Assistant: English, French, German, Italian, Portuguese, Spanish and Ukrainian. All other languages show English.
 
 ### Requirements
 
@@ -57,7 +57,7 @@ Kompakte Karte zur Überwachung des Hosts, auf dem Home Assistant läuft. Sie is
 - Tippen auf einen Wert öffnet die Details der Entität
 - Folgt dem Theme. Grafischer Editor mit nativen Entity-Pickern
 
-Ist Home Assistant auf Deutsch eingestellt, erscheint die Karte auf Deutsch. Sonst erscheint sie auf Englisch.
+Die Karte folgt der Sprache von Home Assistant: Deutsch, Englisch, Französisch, Italienisch, Portugiesisch, Spanisch und Ukrainisch. Bei allen anderen Sprachen erscheint sie auf Englisch.
 
 ### Voraussetzungen
 

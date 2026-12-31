@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.4.0 - 2026-12-31
+
+- Changed: values without an entity no longer appear as empty tiles, and new cards only start with entities that exist. Default entities are still used if they exist. Existing cards keep their settings: a tile that only shows "—" disappears when you clear its field in the editor. / Geändert: Werte ohne Entität erscheinen nicht mehr als leere Kacheln, und neue Karten starten nur mit vorhandenen Entitäten. Voreingestellte Entitäten nutzt die Karte weiterhin, wenn es sie gibt. Bestehende Karten behalten ihre Einstellungen: Eine Kachel, die nur „—“ zeigt, verschwindet, wenn du ihr Feld im Editor leerst.
+- Fixed: the temperature colors are also correct when Home Assistant shows °F. Previously the value was always red. / Behoben: Die Farben der Temperatur stimmen auch, wenn Home Assistant °F anzeigt. Vorher war der Wert immer rot.
+- New: French, Italian, Portuguese, Spanish and Ukrainian. / Neu: Französisch, Italienisch, Portugiesisch, Spanisch und Ukrainisch.
+
 ## 2.3.1 - 2026-11-20
 
 - Maintenance: test and build tools updated, no functional changes. / Wartung: Test- und Build-Werkzeuge aktualisiert, keine Änderungen an der Funktion.
